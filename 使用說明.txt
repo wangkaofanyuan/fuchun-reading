@@ -1,0 +1,21 @@
+富春江六站〈與宋元思書〉閱讀評量 — 平板施測與 Apps Script 成績記錄版
+====================================================================
+
+【新增功能】
+1. 進入評量前自動先選取「班級（323 / 326）」與「座號、姓名」（已內建兩班完整名單）。
+2. 頁面上方導覽列可隨時「切換學生」（同一台平板換人作答會自動清除前一位的作答紀錄）。
+3. 交卷時自動將成績傳送至老師的 Google 試算表。
+
+【老師設定 Google Apps Script 成績記錄步驟】
+1. 開啟一個新的 Google 試算表 → 點選「擴充功能」→「Apps Script」。
+2. 複製資料夾內的「Google試算表成績接收_Code.gs」內容貼上並儲存。
+3. 點選右上角「部署」→「新增部署作業」→ 選「網頁應用程式」：
+   - 執行身分：我
+   - 誰可以存取：所有人
+4. 複製部署完成的網址（結尾為 /exec），用記事本或 VS Code 開啟「score-sync.js」，
+   貼到第 3 行的 const APPS_SCRIPT_URL = '貼在這裡'; 後存檔。
+
+【部署給教育部「生生有平板」施測（推薦 GitHub Pages）】
+1. 在 GitHub 建立新 Repository（設為 Public），將整個「fuchun-reading-pages」資料夾內容上傳。
+2. 到 Repository 的 Settings → Pages → Source 選 Deploy from a branch (main / root) 儲存。
+3. 取得 https://你的帳號.github.io/你的專案名稱/ 網址後，轉成 QR Code 或用 MDM 推播給全班平板即可開始施測！
